@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Guia em PDF pra criar um canal dark no Instagram e no YouTube usando IA — sem mostrar o rosto, sem gravar vídeo e sem editar como profissional. R$19,90, pagamento único." />
+    <link rel="icon" href="data:," />
+    <title>Canal com IA sem Aparecer — guia em PDF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0c0a1d;
+        --bg-2: #120e2b;
+        --panel: #181238;
+        --panel-2: #1e1747;
+        --line: #322a63;
+        --ink: #f4f0ff;
+        --muted: #bdb4e2;
+        --faint: #8d83bd;
+        --amber: #ffb454;
+        --orange: #ff8a3d;
+        --orange-deep: #f26d1d;
+        --teal: #57e6c9;
+        --violet: #8b6cff;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 520px at 85% -80px, rgba(139, 108, 255, .28), transparent 60%),
+          radial-gradient(700px 460px at -10% 340px, rgba(255, 138, 61, .12), transparent 60%),
+          linear-gradient(180deg, var(--bg-2), var(--bg) 420px);
+        color: var(--ink);
+        font-family: "Sora", system-ui, sans-serif;
+        line-height: 1.55;
+        padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      h1, h2, h3 { line-height: 1.14; margin: 0; letter-spacing: -.01em; }
+      p { margin: 0; }
+      .pixel { font-family: "Press Start 2P", monospace; }
+
+      /* ---------- seletor de idioma ---------- */
+      .lang-bar {
+        display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+        padding: 18px 0 0;
+      }
+      .lang-bar .lang-label { font-size: 12.5px; color: var(--faint); font-weight: 600; }
+      .lang-switch {
+        display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+        background: rgba(24, 18, 56, .65); padding: 3px; gap: 3px;
+      }
+      .lang-btn {
+        font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: .04em;
+        color: var(--muted); background: none; border: 0; border-radius: 999px;
+        padding: 8px 16px; min-height: 40px; cursor: pointer;
+      }
+      .lang-btn:hover { color: var(--amber); }
+      .lang-btn[aria-pressed="true"] { background: var(--amber); color: #22100a; }
+      .lang-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .pdf-lang-note {
+        display: none; margin-top: 18px; max-width: 34em;
+        border: 1px solid rgba(255, 180, 84, .55); background: rgba(255, 180, 84, .09);
+        border-radius: 14px; padding: 13px 16px; font-size: 14px; color: var(--ink);
+      }
+      .pdf-lang-note strong { color: var(--amber); }
+      body.lang-en .pdf-lang-note { display: block; }
+      .intl-note {
+        margin: 18px auto 0; max-width: 36em; font-size: 13.5px; color: var(--muted);
+        border: 1px solid var(--line); background: rgba(12, 10, 29, .45);
+        border-radius: 14px; padding: 12px 16px;
+      }
+      .intl-note strong { color: var(--teal); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 26px; }
+      .hero-grid { display: grid; gap: 34px; align-items: center; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: "Press Start 2P", monospace; font-size: 10px; line-height: 1.5;
+        color: #ffd08a; border: 1px solid rgba(255, 180, 84, .75);
+        background: rgba(255, 180, 84, .08);
+        padding: 9px 13px; border-radius: 999px;
+      }
+      .badge .dot { width: 8px; height: 8px; background: var(--teal); box-shadow: 0 0 10px var(--teal); flex: none; }
+      h1 { font-size: clamp(40px, 7.2vw, 66px); font-weight: 800; margin: 22px 0 18px; line-height: 1.16; color: #ffffff; text-wrap: balance; }
+      h1 .hl, h1 .hl2 {
+        color: #22100a; padding: 0 .14em; border-radius: .16em;
+        -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      }
+      h1 .hl { background: var(--amber); box-shadow: 0 4px 0 rgba(242, 109, 29, .55); }
+      h1 .hl2 { background: var(--teal); box-shadow: 0 4px 0 rgba(42, 157, 132, .55); }
+      .lede { font-size: clamp(17.5px, 2.6vw, 20.5px); font-weight: 500; line-height: 1.6; color: #e3ddff; max-width: 34em; }
+      .lede strong { color: #ffffff; font-weight: 800; text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 26px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 56px; padding: 15px 26px; border-radius: 14px;
+        background: linear-gradient(180deg, var(--orange), var(--orange-deep));
+        color: #22100a; font-weight: 800; font-size: 17px; text-decoration: none;
+        box-shadow: 0 6px 0 #9a4208, 0 18px 34px rgba(242, 109, 29, .35);
+        transition: transform .12s ease, box-shadow .12s ease;
+        text-align: center;
+      }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #9a4208, 0 22px 38px rgba(242, 109, 29, .4); }
+      .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a4208; }
+      .btn svg { flex: none; }
+      .cta-note { font-size: 13.5px; color: var(--faint); }
+      .cta-note b { color: var(--muted); }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; padding: 0; list-style: none; }
+      .chips li {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13.5px; font-weight: 600; color: var(--muted);
+        border: 1px solid var(--line); background: rgba(24, 18, 56, .6);
+        padding: 8px 13px; border-radius: 999px;
+      }
+      .chips svg { color: var(--teal); flex: none; }
+
+      .scene-card {
+        border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+        background: #0a0820; box-shadow: 0 30px 60px rgba(0, 0, 0, .5);
+      }
+      .scene-card canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+      .scene-cap {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        padding: 13px 16px; border-top: 1px solid var(--line);
+        font-size: 13px; color: var(--muted); background: rgba(24, 18, 56, .55);
+      }
+      .scene-cap .pixel { font-size: 9px; color: var(--amber); line-height: 1.6; text-align: right; }
+
+      /* ---------- sections ---------- */
+      section { padding: 46px 0 6px; }
+      .kicker { font-family: "Press Start 2P", monospace; font-size: 10px; color: var(--violet); line-height: 1.6; margin-bottom: 14px; }
+      h2 { font-size: clamp(26px, 4.6vw, 38px); font-weight: 800; max-width: 18em; }
+      h2 .hl { color: var(--amber); }
+      .sub { color: var(--muted); margin-top: 12px; max-width: 40em; font-size: 16.5px; }
+
+      .pain-grid { display: grid; gap: 14px; margin-top: 28px; }
+      .pain {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 22px; display: flex; gap: 15px; align-items: flex-start;
+      }
+      .pain .mark {
+        flex: none; width: 34px; height: 34px; border-radius: 10px;
+        display: grid; place-items: center;
+        background: rgba(255, 138, 61, .13); color: var(--orange);
+        font-family: "Press Start 2P", monospace; font-size: 12px;
+      }
+      .pain h3 { font-size: 16.5px; margin-bottom: 4px; }
+      .pain p { color: var(--muted); font-size: 14.5px; }
+      .turn {
+        margin-top: 22px; border-radius: var(--radius); padding: 24px;
+        background: linear-gradient(135deg, rgba(139, 108, 255, .2), rgba(255, 180, 84, .12));
+        border: 1px solid rgba(139, 108, 255, .45);
+        font-size: clamp(17px, 2.6vw, 20px); font-weight: 700; line-height: 1.45;
+      }
+      .turn span { color: #22100a; background: var(--amber); padding: 0 .18em; border-radius: .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+      .learn-grid { display: grid; gap: 12px; margin-top: 28px; }
+      .learn {
+        display: flex; gap: 15px; align-items: flex-start;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .learn .num {
+        flex: none; font-family: "Press Start 2P", monospace; font-size: 11px;
+        color: var(--teal); padding-top: 4px; min-width: 30px;
+      }
+      .learn h3 { font-size: 16px; margin-bottom: 3px; }
+      .learn p { color: var(--muted); font-size: 14.5px; }
+
+      /* ---------- recebe ---------- */
+      .receive-grid { display: grid; gap: 30px; margin-top: 30px; align-items: center; }
+      .book {
+        justify-self: center; width: min(300px, 82vw); aspect-ratio: 3 / 4.1;
+        border-radius: 8px 16px 16px 8px; position: relative;
+        background: linear-gradient(160deg, #241a5e, #120e33 62%);
+        border: 1px solid #453a8f;
+        box-shadow: -14px 22px 44px rgba(0, 0, 0, .55), inset 6px 0 0 rgba(255, 255, 255, .06);
+        padding: 26px 24px; display: flex; flex-direction: column;
+        transform: rotate(-2deg);
+      }
+      .book::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit;
+        background:
+          radial-gradient(190px 130px at 78% 22%, rgba(255, 180, 84, .4), transparent 65%),
+          repeating-linear-gradient(115deg, transparent 0 9px, rgba(160, 190, 255, .1) 9px 10px, transparent 10px 19px);
+        pointer-events: none;
+      }
+      .book .pixel { font-size: 9px; color: var(--teal); line-height: 1.7; }
+      .book h3 { font-size: 30px; font-weight: 800; margin-top: 14px; line-height: 1.16; }
+      .book h3 span { color: var(--amber); }
+      .book .cat { margin-top: auto; align-self: center; }
+      .book .foot { margin-top: 14px; font-size: 12.5px; color: var(--muted); text-align: center; }
+      .receive-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+      .receive-list li { display: flex; gap: 14px; align-items: flex-start; }
+      .receive-list .check {
+        flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+        background: rgba(87, 230, 201, .14); color: var(--teal);
+      }
+      .receive-list h3 { font-size: 16.5px; margin-bottom: 2px; }
+      .receive-list p { color: var(--muted); font-size: 14.5px; }
+
+      /* ---------- isso aqui é o que eu faço ---------- */
+      .mine {
+        margin-top: 28px; border-radius: 24px; padding: clamp(24px, 5vw, 38px);
+        background:
+          radial-gradient(480px 280px at 8% -40px, rgba(87, 230, 201, .14), transparent 62%),
+          linear-gradient(160deg, var(--panel-2), var(--panel));
+        border: 1px solid rgba(87, 230, 201, .45);
+      }
+      .mine .voice { font-size: clamp(17px, 2.6vw, 20px); font-weight: 600; line-height: 1.55; max-width: 38em; }
+      .mine .voice strong { color: var(--amber); }
+      .mine-steps { display: grid; gap: 12px; margin-top: 24px; }
+      .mine-step {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: rgba(12, 10, 29, .45); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 17px 19px;
+      }
+      .mine-step .pixel { font-size: 11px; color: var(--teal); padding-top: 4px; flex: none; }
+      .mine-step h3 { font-size: 16px; margin-bottom: 3px; }
+      .mine-step p { color: var(--muted); font-size: 14.5px; }
+      .mine .honest { margin-top: 22px; color: var(--muted); font-size: 15.5px; max-width: 42em; }
+      .mine .honest strong { color: var(--ink); }
+      .mine .sign { margin-top: 16px; font-size: 13.5px; color: var(--faint); }
+      .mine .sign .handle { color: var(--teal); font-weight: 700; }
+
+      /* ---------- pra quem ---------- */
+      .who-grid { display: grid; gap: 14px; margin-top: 28px; }
+      .who { border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); background: var(--panel); }
+      .who.yes { border-color: rgba(87, 230, 201, .5); background: linear-gradient(180deg, rgba(87, 230, 201, .07), var(--panel)); }
+      .who.no { border-color: rgba(255, 138, 61, .45); background: linear-gradient(180deg, rgba(255, 138, 61, .06), var(--panel)); }
+      .who h3 { font-size: 19px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+      .who.yes h3 { color: var(--teal); }
+      .who.no h3 { color: var(--orange); }
+      .who ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+      .who li { display: flex; gap: 10px; color: var(--muted); font-size: 15px; align-items: flex-start; }
+      .who li svg { flex: none; margin-top: 3px; }
+      .who.yes li svg { color: var(--teal); }
+      .who.no li svg { color: var(--orange); }
+
+      /* ---------- como funciona ---------- */
+      .steps { display: grid; gap: 14px; margin-top: 28px; counter-reset: step; }
+      .step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; position: relative; }
+      .step .pixel { font-size: 13px; color: var(--amber); }
+      .step h3 { font-size: 17px; margin: 12px 0 5px; }
+      .step p { color: var(--muted); font-size: 14.5px; }
+
+      /* ---------- preço ---------- */
+      .price-card {
+        margin-top: 30px; border-radius: 24px; padding: clamp(26px, 5vw, 44px);
+        background:
+          radial-gradient(520px 300px at 85% -60px, rgba(255, 180, 84, .22), transparent 62%),
+          linear-gradient(160deg, var(--panel-2), var(--panel));
+        border: 1px solid rgba(255, 180, 84, .5);
+        text-align: center;
+      }
+      .price-card .pixel { font-size: 10px; color: var(--amber); line-height: 1.7; }
+      .price { font-size: clamp(52px, 10vw, 76px); font-weight: 800; line-height: 1.05; margin: 14px 0 4px; }
+      .price small { font-size: .42em; font-weight: 700; color: var(--muted); }
+      .price-sub { color: var(--muted); font-size: 15.5px; max-width: 32em; margin: 0 auto; }
+      .price-sub strong { color: var(--ink); }
+      .price-includes {
+        list-style: none; margin: 24px auto 4px; padding: 0; max-width: 460px;
+        display: grid; gap: 10px; text-align: left;
+      }
+      .price-includes li { display: flex; gap: 11px; align-items: flex-start; font-size: 15px; color: var(--ink); }
+      .price-includes svg { color: var(--teal); flex: none; margin-top: 3px; }
+      .price-card .btn { margin-top: 26px; width: 100%; max-width: 460px; font-size: 18px; min-height: 62px; }
+      .price-fine { margin-top: 16px; font-size: 13px; color: var(--faint); max-width: 36em; margin-left: auto; margin-right: auto; }
+      .price-fine strong { color: var(--muted); }
+
+      /* ---------- faq ---------- */
+      .faq { margin-top: 26px; display: grid; gap: 11px; }
+      details {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+        padding: 0 20px;
+      }
+      summary {
+        cursor: pointer; font-weight: 700; font-size: 16px;
+        padding: 18px 0; min-height: 44px; list-style: none;
+        display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary .plus { color: var(--amber); font-family: "Press Start 2P", monospace; font-size: 14px; flex: none; transition: transform .18s ease; }
+      details[open ] summary .plus { transform: rotate(45deg); }
+      details p { color: var(--muted); font-size: 15px; padding: 0 0 19px; max-width: 44em; }
+
+      /* ---------- final ---------- */
+      .final { text-align: center; padding: 64px 0 30px; }
+      .final h2 { margin: 0 auto; }
+      .final .sub { margin-left: auto; margin-right: auto; }
+      .final .btn { margin-top: 28px; }
+      footer {
+        border-top: 1px solid var(--line); margin-top: 46px; padding: 24px 0 8px;
+        color: var(--faint); font-size: 13px; text-align: center; line-height: 1.7;
+      }
+      .legal-nav {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px;
+        margin: 18px 0 12px;
+      }
+      .legal-link {
+        font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted);
+        background: rgba(24, 18, 56, .6); border: 1px solid var(--line);
+        border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer;
+      }
+      .legal-link:hover { color: var(--amber); border-color: rgba(255, 180, 84, .55); }
+      .legal-link:focus-visible, .legal-close:focus-visible {
+        outline: 2px solid var(--teal); outline-offset: 2px;
+      }
+      .cookie-note { max-width: 42em; margin: 0 auto; font-size: 12.5px; }
+      .cookie-note button {
+        font: inherit; color: var(--muted); font-weight: 700; background: none;
+        border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .cookie-note button:hover { color: var(--amber); }
+
+      /* ---------- modais legais (LGPD) ---------- */
+      dialog.legal {
+        width: min(720px, calc(100vw - 32px));
+        max-height: calc(100dvh - 40px);
+        border: 1px solid var(--line); border-radius: 20px;
+        background: var(--panel); color: var(--ink);
+        padding: 0; overflow: auto;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, .6);
+      }
+      dialog.legal::backdrop { background: rgba(6, 4, 20, .78); backdrop-filter: blur(4px); }
+      .legal-head {
+        position: sticky; top: 0; z-index: 1;
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+        padding: 22px 24px 16px;
+        background: var(--panel); border-bottom: 1px solid var(--line);
+      }
+      .legal-head .pixel { font-size: 9px; color: var(--teal); line-height: 1.7; display: block; margin-bottom: 8px; }
+      .legal-head h2 { font-size: 24px; max-width: none; }
+      .legal-close {
+        flex: none; width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+        border: 1px solid var(--line); background: rgba(24, 18, 56, .6);
+        color: var(--ink); font-size: 20px; line-height: 1;
+        display: grid; place-items: center;
+      }
+      .legal-close:hover { color: var(--amber); border-color: rgba(255, 180, 84, .55); }
+      .legal-body { padding: 20px 24px 26px; font-size: 15px; line-height: 1.65; }
+      .legal-body .updated { color: var(--faint); font-size: 13px; margin-bottom: 18px; }
+      .legal-body h3 { font-size: 16.5px; margin: 22px 0 6px; color: var(--amber); }
+      .legal-body h3:first-of-type { margin-top: 0; }
+      .legal-body p { color: var(--muted); margin-bottom: 10px; }
+      .legal-body p strong, .legal-body li strong { color: var(--ink); }
+      .legal-body ul { margin: 0 0 12px; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
+      .legal-body .handle { color: var(--teal); font-weight: 700; white-space: nowrap; }
+
+      /* ---------- sticky bar ---------- */
+      .sticky {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: rgba(14, 11, 34, .92); backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateY(115%); transition: transform .28s ease;
+      }
+      .sticky.show { transform: translateY(0); }
+      .sticky-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+      .sticky-price { line-height: 1.2; flex: none; }
+      .sticky-price b { font-size: 20px; display: block; }
+      .sticky-price span { font-size: 11.5px; color: var(--faint); }
+      .sticky .btn { flex: 1; min-height: 52px; padding: 12px 16px; font-size: 16px; box-shadow: 0 4px 0 #9a4208; }
+
+      @media (min-width: 820px) {
+        .hero { padding-top: 64px; }
+        .hero-grid { grid-template-columns: 1.05fr .95fr; }
+        .pain-grid { grid-template-columns: 1fr 1fr; }
+        .learn-grid { grid-template-columns: 1fr 1fr; }
+        .receive-grid { grid-template-columns: .85fr 1.15fr; }
+        .mine-steps { grid-template-columns: repeat(3, 1fr); }
+        .who-grid { grid-template-columns: 1fr 1fr; }
+        .steps { grid-template-columns: repeat(3, 1fr); }
+        section { padding-top: 64px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .sticky, summary .plus { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- IDIOMA / LANGUAGE -->
+      <div class="lang-bar">
+        <span class="lang-label" id="langLabel">Idioma</span>
+        <div class="lang-switch" role="group" aria-labelledby="langLabel">
+          <button type="button" class="lang-btn" id="langPt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="badge"><span class="dot"></span>GUIA EM PDF · 12 PÁGINAS</span>
+            <h1>Crie um canal <span class="hl">sem aparecer</span>, usando <span class="hl2">IA</span>.</h1>
+            <p class="lede">
+              Tu não precisa mostrar o rosto, gravar vídeo nem editar como profissional.
+              Neste guia direto ao ponto, tu aprende o passo a passo pra montar um canal dark
+              de <strong>loops aconchegantes no Instagram e no YouTube</strong> — nicho, identidade,
+              cenas com IA, áudio, legenda e como ler os números pra melhorar a cada post.
+            </p>
+            <div class="cta-row">
+              <a class="btn cta-buy" href="#checkout">
+                Quero começar agora — R$19,90
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <p class="cta-note"><b>Pagamento único.</b><br />Entrega via Kiwify após o pagamento.</p>
+            </div>
+            <ul class="chips">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem mostrar o rosto</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem gravar vídeo</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Prompts prontos pra copiar</li>
+            </ul>
+            <p class="pdf-lang-note"><strong>Heads up:</strong> this page is in English, but the guide itself (the PDF) is written in <strong>Portuguese</strong>. The prompts and checklists are easy to copy and translate — just buy knowing the PDF language.</p>
+          </div>
+          <figure class="scene-card" style="margin:0">
+            <canvas id="scene" width="192" height="144" role="img" aria-label="Cena em pixel art: gato laranja de fones de ouvido num quarto aconchegante à noite, com chuva na janela e luz quente de luminária"></canvas>
+            <figcaption class="scene-cap">
+              <span>O tipo de cena que tu aprende a criar: loop curto, luz quente, chuva lá fora.</span>
+              <span class="pixel">LOOP<br />10s</span>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <!-- DOR -->
+      <section aria-labelledby="dor-t">
+        <p class="kicker">01 · O PROBLEMA</p>
+        <h2 id="dor-t">Tu quer criar conteúdo, mas <span class="hl">trava</span> sempre no mesmo lugar</h2>
+        <div class="pain-grid">
+          <article class="pain">
+            <span class="mark" aria-hidden="true">!</span>
+            <div>
+              <h3>“Não quero aparecer”</h3>
+              <p>Gravar o rosto, falar pra câmera, virar “influencer” — nada disso combina contigo. E tudo bem: canal bom não precisa do teu rosto.</p>
+            </div>
+          </article>
+          <article class="pain">
+            <span class="mark" aria-hidden="true">?</span>
+            <div>
+              <h3>“Não sei o que postar todo dia”</h3>
+              <p>Ideia solta não vira canal. Sem um formato repetível, tu posta três vezes, cansa e abandona a conta.</p>
+            </div>
+          </article>
+          <article class="pain">
+            <span class="mark" aria-hidden="true">✕</span>
+            <div>
+              <h3>“Não sei editar”</h3>
+              <p>Programa pesado, tutorial de 40 minutos, efeito complicado… Tu só quer postar, não virar editor profissional.</p>
+            </div>
+          </article>
+          <article class="pain">
+            <span class="mark" aria-hidden="true">~</span>
+            <div>
+              <h3>“Postei e ninguém viu”</h3>
+              <p>Sem saber ler Views, tempo de visualização, Shares e Saves, tu repete o mesmo erro achando que é azar.</p>
+            </div>
+          </article>
+        </div>
+        <p class="turn">
+          A virada é simples: em vez de aparecer, tu vira a <span>marca por trás da cena</span> —
+          um canal dark com identidade própria, feito com IA, postando loops que as pessoas
+          salvam pra relaxar. É esse processo que o guia te entrega, do zero ao primeiro post.
+        </p>
+      </section>
+
+      <!-- O QUE APRENDE -->
+      <section aria-labelledby="aprende-t">
+        <p class="kicker">02 · O QUE TU APRENDE</p>
+        <h2 id="aprende-t">O processo inteiro, <span class="hl">sem enrolação</span></h2>
+        <p class="sub">Doze capítulos curtos e práticos. Tu lê, aplica no mesmo dia e já sai com o canal montado e os primeiros posts planejados.</p>
+        <div class="learn-grid">
+          <article class="learn"><span class="num">01</span><div><h3>Nicho dark repetível</h3><p>Como escolher um tema que dá pra repetir todo dia sem ficar sem ideia na segunda semana.</p></div></article>
+          <article class="learn"><span class="num">02</span><div><h3>Identidade de marca</h3><p>Nome, foto de perfil e bio que fazem a conta parecer uma marca — não um perfil improvisado.</p></div></article>
+          <article class="learn"><span class="num">03</span><div><h3>Cenas com IA</h3><p>Prompts prontos pra gerar as cenas aconchegantes, com luz quente legível já no primeiro frame.</p></div></article>
+          <article class="learn"><span class="num">04</span><div><h3>Loop de 10 segundos</h3><p>Como transformar a imagem num loop curto que prende e faz a pessoa assistir de novo sem perceber.</p></div></article>
+          <article class="learn"><span class="num">05</span><div><h3>Áudio sem dor de cabeça</h3><p>Beat + chuva do jeito certo, sem cair em problema de direitos autorais com música dos outros.</p></div></article>
+          <article class="learn"><span class="num">06</span><div><h3>Legenda que segura</h3><p>Legenda simples que faz a pessoa ficar mais um pouco — sem texto genérico de página motivacional.</p></div></article>
+          <article class="learn"><span class="num">07</span><div><h3>Ritmo de postagem</h3><p>A cadência que mantém a conta viva sem rajada, sem spam e sem queimar o alcance.</p></div></article>
+          <article class="learn"><span class="num">08</span><div><h3>Leitura de métricas</h3><p>O que Views, Average watch time, Shares, Saves e Follows realmente te dizem sobre cada post.</p></div></article>
+          <article class="learn"><span class="num">09</span><div><h3>Melhorar a cada post</h3><p>Um registro simples pra ajustar uma coisa por vez e nunca repetir o mesmo erro duas vezes.</p></div></article>
+          <article class="learn"><span class="num">10</span><div><h3>Do Instagram pro YouTube</h3><p>Como reaproveitar as cenas em mixes longos e pensar monetização com os pés no chão.</p></div></article>
+          <article class="learn"><span class="num">11</span><div><h3>Checklist dos 30 primeiros posts</h3><p>O roteiro dos primeiros 30 posts pra tu não travar no “e agora, posto o quê?”.</p></div></article>
+          <article class="learn"><span class="num">12</span><div><h3>Erros que matam conta nova</h3><p>Os tropeços clássicos de quem começa — pra tu pular direto essa fase.</p></div></article>
+        </div>
+      </section>
+
+      <!-- O QUE RECEBE -->
+      <section aria-labelledby="recebe-t">
+        <p class="kicker">03 · O QUE TU RECEBE</p>
+        <h2 id="recebe-t">Um PDF direto, feito pra <span class="hl">aplicar hoje</span></h2>
+        <div class="receive-grid">
+          <div class="book" aria-hidden="true">
+            <span class="pixel">GUIA PRÁTICO · PDF</span>
+            <h3>Canal com IA <span>sem aparecer</span></h3>
+            <svg class="cat" width="104" height="84" viewBox="0 0 26 21" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="4" y="1" width="3" height="4" fill="#ff8a3d"/><rect x="19" y="1" width="3" height="4" fill="#ff8a3d"/>
+              <rect x="5" y="2" width="1" height="2" fill="#ffb4a2"/><rect x="20" y="2" width="1" height="2" fill="#ffb4a2"/>
+              <rect x="5" y="4" width="16" height="11" fill="#ff8a3d"/>
+              <rect x="4" y="6" width="18" height="7" fill="#ff8a3d"/>
+              <rect x="9" y="4" width="2" height="2" fill="#e56a1c"/><rect x="15" y="4" width="2" height="2" fill="#e56a1c"/>
+              <rect x="8" y="9" width="3" height="1" fill="#2a1608"/><rect x="15" y="9" width="3" height="1" fill="#2a1608"/>
+              <rect x="12" y="11" width="2" height="1" fill="#e56a6a"/>
+              <rect x="10" y="12" width="6" height="3" fill="#ffe3c2"/>
+              <rect x="6" y="15" width="14" height="5" fill="#ff8a3d"/>
+              <rect x="10" y="16" width="6" height="4" fill="#ffe3c2"/>
+              <rect x="3" y="3" width="20" height="2" fill="#3d2b8f"/>
+              <rect x="2" y="5" width="4" height="7" fill="#57e6c9"/><rect x="20" y="5" width="4" height="7" fill="#57e6c9"/>
+              <rect x="3" y="7" width="2" height="3" fill="#2a9d84"/><rect x="21" y="7" width="2" height="3" fill="#2a9d84"/>
+            </svg>
+            <p class="foot">Instagram + YouTube · do zero ao primeiro post</p>
+          </div>
+          <ul class="receive-list">
+            <li>
+              <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><h3>Guia completo em PDF (12 páginas)</h3><p>Leitura rápida, sem teoria infinita: cada capítulo termina em algo que tu faz na prática.</p></div>
+            </li>
+            <li>
+              <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><h3>Prompts prontos pra copiar e colar</h3><p>Os prompts de cena já montados — tu troca o ambiente e gera a tua versão em minutos.</p></div>
+            </li>
+            <li>
+              <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><h3>Banco de 30 cenas</h3><p>Trinta ideias de cena prontas pra tu não depender de inspiração: é escolher, gerar e postar.</p></div>
+            </li>
+            <li>
+              <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><h3>Checklist dos primeiros 30 posts</h3><p>A sequência dos primeiros posts já pensada, pra construir consistência desde o dia um.</p></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- EXPERIÊNCIA PESSOAL -->
+      <section aria-labelledby="eu-faco-t">
+        <p class="kicker">DO MEU CANAL PRA TI</p>
+        <h2 id="eu-faco-t">Isso aqui é <span class="hl">o que eu faço</span></h2>
+        <div class="mine">
+          <p class="voice">
+            Eu não montei esse guia a partir de teoria. É o <strong>processo que eu mesmo uso no meu canal,
+            o Rainy Pixel Radio</strong>: monto as cenas aconchegantes com IA, posto os loops
+            <strong>sem mostrar meu rosto e sem gravar minha voz</strong>, e leio os números de cada post
+            pra decidir o próximo ajuste. O guia é esse caminho, organizado passo a passo pra tu aplicar no teu canal.
+          </p>
+          <div class="mine-steps">
+            <article class="mine-step">
+              <span class="pixel">1</span>
+              <div>
+                <h3>Eu monto a cena com IA</h3>
+                <p>Luz quente legível no primeiro frame, chuva lá fora, um ambiente onde dá vontade de ficar. É a cena que para o dedo de quem tá rolando.</p>
+              </div>
+            </article>
+            <article class="mine-step">
+              <span class="pixel">2</span>
+              <div>
+                <h3>Eu posto sem aparecer</h3>
+                <p>A marca é o canal, não o meu rosto. Loop curto, beat + chuva e uma legenda simples — o mesmo formato, repetido com consistência.</p>
+              </div>
+            </article>
+            <article class="mine-step">
+              <span class="pixel">3</span>
+              <div>
+                <h3>Eu leio os números e ajusto</h3>
+                <p>Views, tempo de visualização, Shares, Saves e Follows me dizem o que funcionou. Ajusto uma coisa por vez e não repito o mesmo erro.</p>
+              </div>
+            </article>
+          </div>
+          <p class="honest">
+            E sendo bem honesto contigo: <strong>isso não é promessa de ganho.</strong>
+            O que tu compra é a minha experiência e o meu processo, organizados num guia —
+            <strong>sem promessa ou garantia de ganho, de viralização ou de resultado</strong> pra quem comprar.
+            O teu resultado depende da tua execução e da tua consistência, como depende da minha no meu canal.
+          </p>
+          <p class="sign">— quem faz o Rainy Pixel Radio · <span class="handle">@raynipixelradio</span></p>
+        </div>
+      </section>
+
+      <!-- PRA QUEM -->
+      <section aria-labelledby="quem-t">
+        <p class="kicker">04 · PRA QUEM É</p>
+        <h2 id="quem-t">Sendo bem direto <span class="hl">contigo</span></h2>
+        <div class="who-grid">
+          <div class="who yes">
+            <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>É pra ti se…</h3>
+            <ul>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Tu quer um canal, mas não quer mostrar o rosto nem gravar a tua voz.</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Tu tem pouco tempo e quer um formato que se repete sem esforço criativo todo dia.</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Tu curte esse universo lo-fi, chuva, pixel art e ambientes aconchegantes.</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Tu prefere método e execução a promessa milagrosa.</li>
+            </ul>
+          </div>
+          <div class="who no">
+            <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Não é pra ti se…</h3>
+            <ul>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Tu procura promessa de dinheiro fácil ou viral garantido. Isso não existe aqui.</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Tu quer resultado sem postar com consistência — canal dark é construção, não sorteio.</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Tu quer copiar vídeo e música de outro canal. O guia ensina conteúdo original, gerado por ti.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section aria-labelledby="como-t">
+        <p class="kicker">05 · COMO FUNCIONA</p>
+        <h2 id="como-t">Comprou, recebeu, <span class="hl">começou</span></h2>
+        <div class="steps">
+          <article class="step">
+            <span class="pixel">PASSO 1</span>
+            <h3>Tu garante o guia</h3>
+            <p>Clica no botão, paga R$19,90 uma única vez no checkout da Kiwify. Sem mensalidade, sem pegadinha.</p>
+          </article>
+          <article class="step">
+            <span class="pixel">PASSO 2</span>
+            <h3>Recebe o PDF</h3>
+            <p>Após o pagamento, a Kiwify libera o acesso ao PDF com os prompts, o banco de cenas e o checklist.</p>
+          </article>
+          <article class="step">
+            <span class="pixel">PASSO 3</span>
+            <h3>Aplica e posta</h3>
+            <p>Segue o passo a passo: monta a identidade, gera a primeira cena, publica o primeiro loop e lê os números.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PREÇO -->
+      <section id="checkout" aria-labelledby="preco-t">
+        <p class="kicker">06 · INVESTIMENTO</p>
+        <h2 id="preco-t">Menos de vinte reais pra <span class="hl">sair do zero</span></h2>
+        <p class="sub">Sem curso de mil reais, sem mensalidade, sem “de R$997 por…”. É um guia direto, com preço de guia direto.</p>
+        <div class="price-card">
+          <p class="pixel">CANAL COM IA SEM APARECER</p>
+          <p class="price"><small>R$</small>19,90</p>
+          <p class="price-sub">Pagamento único. Tu paga uma vez e o PDF é teu pra consultar sempre que for postar.</p>
+          <ul class="price-includes">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Guia completo em PDF — 12 páginas, do zero ao primeiro post</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Prompts prontos de cena pra copiar, colar e adaptar</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Banco com 30 cenas + checklist dos primeiros 30 posts</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega via Kiwify logo após o pagamento</li>
+          </ul>
+          <a class="btn cta-buy" href="#checkout">Quero começar agora — R$19,90</a>
+          <p class="intl-note"><strong>Comprando de fora do Brasil?</strong> O checkout da Kiwify se adapta ao país do comprador: aparece no idioma local, converte o preço pra moeda local automaticamente e aceita cartão / Apple Pay — sem precisar de CPF.</p>
+          <p class="price-fine">
+            Transparência total: o que tu leva é a <strong>experiência e o processo pessoal</strong> de quem faz
+            o Rainy Pixel Radio — método, prompts e um plano de execução. <strong>Sem promessa ou garantia de ganho,
+            de viralização ou de resultado</strong>: o teu resultado depende da tua execução e da tua consistência.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-t">
+        <p class="kicker">07 · DÚVIDAS</p>
+        <h2 id="faq-t">Perguntas <span class="hl">frequentes</span></h2>
+        <div class="faq">
+          <details>
+            <summary>Preciso aparecer ou gravar minha voz?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Não. O formato inteiro é pensado pra canal dark: a cena é gerada com IA, o áudio é beat + chuva e a identidade é a marca do canal — teu rosto e tua voz ficam fora.</p>
+          </details>
+          <details>
+            <summary>Preciso saber editar vídeo?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Não como profissional. O guia mostra como transformar a imagem num loop de 10 segundos com um processo simples e repetível — a ideia é tu postar com consistência, não passar horas editando.</p>
+          </details>
+          <details>
+            <summary>Serve pra Instagram e YouTube?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Serve pros dois. O processo começa nos loops curtos (Reels/Shorts) e o guia mostra como reaproveitar as mesmas cenas no YouTube, inclusive em mixes longos.</p>
+          </details>
+          <details>
+            <summary>Isso garante que vou viralizar ou ganhar dinheiro?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Não — e desconfia de quem garante. O que o guia entrega é o método: nicho, identidade, prompts, ritmo de postagem e leitura de métricas pra melhorar a cada post. Crescimento vem de execução consistente, não de promessa.</p>
+          </details>
+          <details>
+            <summary>Como recebo o guia depois de pagar?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>A compra é feita pelo checkout da Kiwify e, após a confirmação do pagamento, a própria Kiwify libera o acesso ao PDF. É pagamento único de R$19,90, sem mensalidade.</p>
+          </details>
+          <details>
+            <summary>Nunca criei canal nenhum. Consigo acompanhar?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Consegue — o guia foi feito pra pessoa comum começando do zero. Ele começa na escolha do nicho e na criação da conta, e termina com o checklist dos teus primeiros 30 posts.</p>
+          </details>
+          <details>
+            <summary>Posso comprar de fora do Brasil? Dá pra pagar em dólar?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Pode. O checkout da Kiwify se adapta ao país do comprador: ele aparece no idioma local e converte o preço de R$19,90 pra moeda local automaticamente (em dólar, se tu estiver nos Estados Unidos). Fora do Brasil, o pagamento é com cartão ou Apple Pay, sem precisar de CPF — Pix e boleto são só pra quem compra do Brasil.</p>
+          </details>
+          <details>
+            <summary>O guia está em que idioma?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>O PDF está em português. Esta página tem versão em inglês (botão EN no topo) pra quem chega de fora entender a proposta, mas o guia em si — capítulos, prompts e checklist — é em português.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- FINAL -->
+      <section class="final" aria-labelledby="final-t">
+        <h2 id="final-t">Daqui a 30 posts, tu vai ter um canal. <span class="hl">Ou vai ter a mesma ideia guardada.</span></h2>
+        <p class="sub">O primeiro loop não precisa ser perfeito. Precisa existir. Pega o guia, monta a conta e posta a primeira cena hoje.</p>
+        <a class="btn cta-buy" href="#checkout">
+          Quero começar agora — R$19,90
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="cta-note" style="margin-top:14px"><b>Pagamento único de R$19,90</b> · Entrega via Kiwify · Sem promessa de ganho ou viralização</p>
+      </section>
+
+      <footer>
+        <p class="footer-intro">Canal com IA sem Aparecer — guia em PDF.<br />
+        Conteúdo original e gerado com IA. Sem promessa de viralização ou de renda garantida: método + prompts + execução.</p>
+        <nav class="legal-nav" aria-label="Informações legais">
+          <button type="button" class="legal-link" data-open="modal-privacidade">Política de Privacidade</button>
+          <button type="button" class="legal-link" data-open="modal-termos">Termos de Uso</button>
+          <button type="button" class="legal-link" data-open="modal-reembolso">Trocas e Reembolso</button>
+        </nav>
+        <p class="cookie-note">
+          Esta página não usa cookies de rastreamento próprios nem coleta dados por formulário.
+          Recursos externos (como as fontes) podem registrar dados técnicos de navegação, como IP e navegador, pelos respectivos provedores.
+          <button type="button" data-open="modal-privacidade">Saiba mais na Política de Privacidade</button>
+        </p>
+      </footer>
+    </main>
+
+    <!-- MODAIS LEGAIS -->
+    <dialog class="legal" id="modal-privacidade" aria-labelledby="privacidade-t">
+      <div class="legal-head">
+        <div>
+          <span class="pixel">LGPD · LEI 13.709/2018</span>
+          <h2 id="privacidade-t">Política de Privacidade</h2>
+        </div>
+        <button type="button" class="legal-close" data-close aria-label="Fechar Política de Privacidade">✕</button>
+      </div>
+      <div class="legal-body">
+        <p class="updated">Última atualização: 25 de dezembro de 2026.</p>
+
+        <h3>1. O que esta página coleta</h3>
+        <p><strong>Esta página não coleta dados pessoais por formulário</strong> e <strong>não usa cookies de rastreamento próprios</strong>, pixels de publicidade nem ferramentas próprias de análise de comportamento. Navegar por aqui não exige cadastro, nome, e-mail ou telefone.</p>
+        <p>Para exibir as fontes da página, são carregados recursos externos (Google Fonts). Como acontece com qualquer recurso externo, os respectivos provedores podem registrar <strong>dados técnicos de navegação</strong>, como endereço IP, tipo de navegador e dispositivo, conforme as políticas de privacidade deles. Esses registros são feitos pelos provedores, não por esta página.</p>
+
+        <h3>2. A compra acontece na Kiwify</h3>
+        <p>Ao clicar em um botão de compra, você é direcionado ao <strong>checkout da Kiwify</strong>. É a Kiwify que coleta e trata os dados necessários ao pagamento e à entrega do PDF — por exemplo, dados de identificação e contato, dados de pagamento e informações da transação — conforme a política de privacidade da própria Kiwify.</p>
+        <p>Recomendamos ler as informações de privacidade exibidas no checkout antes de concluir a compra.</p>
+
+        <h3>3. Para que os dados são usados</h3>
+        <p>A finalidade do tratamento é limitada a:</p>
+        <ul>
+          <li><strong>processar a compra</strong> do guia “Canal com IA sem Aparecer”;</li>
+          <li><strong>entregar o produto</strong> digital adquirido;</li>
+          <li><strong>prestar suporte</strong> relacionado à compra e ao acesso ao PDF;</li>
+          <li>cumprir obrigações legais e fiscais aplicáveis à venda.</li>
+        </ul>
+        <p>As bases legais são, conforme o caso, a <strong>execução do contrato</strong> de compra, o <strong>cumprimento de obrigação legal</strong> e o <strong>consentimento</strong>, quando aplicável.</p>
+
+        <h3>4. Compartilhamento e venda de dados</h3>
+        <p><strong>Seus dados não são vendidos.</strong> O compartilhamento se limita ao necessário para viabilizar a compra e a entrega — como a Kiwify e os processadores de pagamento envolvidos na transação — e a situações exigidas por lei ou por ordem de autoridade competente.</p>
+
+        <h3>5. Por quanto tempo os dados são mantidos</h3>
+        <p>Os dados da compra são mantidos pelo tempo necessário para entregar o produto, prestar suporte e cumprir as obrigações legais aplicáveis. Encerradas essas finalidades, os dados são eliminados ou anonimizados, ressalvadas as hipóteses de guarda previstas em lei.</p>
+
+        <h3>6. Seus direitos como titular (art. 18 da LGPD)</h3>
+        <p>Você pode solicitar, a qualquer tempo:</p>
+        <ul>
+          <li><strong>confirmação</strong> da existência de tratamento dos seus dados;</li>
+          <li><strong>acesso</strong> aos dados tratados;</li>
+          <li><strong>correção</strong> de dados incompletos, inexatos ou desatualizados;</li>
+          <li><strong>anonimização, bloqueio ou eliminação</strong> de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD;</li>
+          <li><strong>portabilidade</strong> dos dados, observados os segredos comercial e industrial;</li>
+          <li><strong>informação</strong> sobre com quem os dados foram compartilhados;</li>
+          <li><strong>revogação do consentimento</strong>, quando o tratamento tiver essa base legal;</li>
+          <li>informação sobre a possibilidade de não fornecer consentimento e as consequências da negativa, quando aplicável.</li>
+        </ul>
+        <p>Para exercer esses direitos em relação a esta página e a este produto, envie uma mensagem pelo Instagram <span class="handle">@raynipixelradio</span>. Para dados tratados diretamente pela Kiwify no checkout, a solicitação também pode ser feita pelos canais de privacidade e suporte da Kiwify. Podemos pedir informações adicionais apenas para confirmar a sua identidade e localizar a compra, e responderemos nos prazos previstos na LGPD.</p>
+
+        <h3>7. Segurança</h3>
+        <p>São adotadas medidas razoáveis para proteger os dados contra acessos não autorizados e situações acidentais ou ilícitas de destruição, perda, alteração ou comunicação indevida. Nenhum sistema é totalmente invulnerável; se ocorrer um incidente de segurança relevante, serão tomadas as providências previstas na LGPD.</p>
+
+        <h3>8. Alterações desta política</h3>
+        <p>Esta política pode ser atualizada para refletir mudanças na página, no produto ou na legislação. A versão vigente é a publicada nesta página, com a data de atualização indicada no início.</p>
+      </div>
+    </dialog>
+
+    <dialog class="legal" id="modal-termos" aria-labelledby="termos-t">
+      <div class="legal-head">
+        <div>
+          <span class="pixel">PRODUTO DIGITAL · PDF</span>
+          <h2 id="termos-t">Termos de Uso</h2>
+        </div>
+        <button type="button" class="legal-close" data-close aria-label="Fechar Termos de Uso">✕</button>
+      </div>
+      <div class="legal-body">
+        <p class="updated">Última atualização: 25 de dezembro de 2026.</p>
+
+        <h3>1. O produto</h3>
+        <p>“Canal com IA sem Aparecer” é um <strong>produto digital educacional em PDF</strong>, com conteúdo sobre criação de canal dark no Instagram e no YouTube usando inteligência artificial. A compra é feita pelo checkout da Kiwify, com pagamento único, e o acesso ao arquivo é liberado após a confirmação do pagamento, conforme o fluxo da plataforma.</p>
+
+        <h3>2. Uso pessoal e intransferível</h3>
+        <p>A compra concede a você uma licença de <strong>uso pessoal e intransferível</strong> do conteúdo. É proibido:</p>
+        <ul>
+          <li>redistribuir, revender, sublicenciar ou compartilhar o PDF, no todo ou em parte;</li>
+          <li>copiar o conteúdo para criar produto concorrente ou oferecê-lo gratuitamente a terceiros;</li>
+          <li>publicar o arquivo ou trechos substanciais dele em sites, grupos ou redes sociais.</li>
+        </ul>
+        <p>O conteúdo é protegido por direitos autorais. O uso indevido pode gerar responsabilização conforme a legislação aplicável.</p>
+
+        <h3>3. Conteúdo educacional, sem garantia de resultado</h3>
+        <p>O guia tem <strong>finalidade educacional</strong> e apresenta método, prompts e orientações práticas. <strong>Não há garantia de resultado, de viralização, de crescimento de audiência ou de renda.</strong> Os resultados dependem da sua execução, da consistência das publicações, das regras e algoritmos das plataformas (Instagram e YouTube) e de outros fatores fora do controle do produto.</p>
+        <p>Você é responsável por verificar e cumprir os termos de uso e as políticas das plataformas e das ferramentas de IA que utilizar, inclusive quanto a direitos autorais de áudios, imagens e demais materiais que publicar.</p>
+
+        <h3>4. Acesso e responsabilidade do comprador</h3>
+        <p>É sua responsabilidade informar dados corretos no checkout da Kiwify para receber o acesso ao produto e manter a segurança da sua conta e dos seus dispositivos. Problemas de acesso devem ser comunicados pelos canais de suporte da Kiwify ou pelo Instagram <span class="handle">@raynipixelradio</span>.</p>
+
+        <h3>5. Preço e pagamento</h3>
+        <p>O preço exibido nesta página e no checkout é o valor total do produto, em pagamento único, sem mensalidade. As formas de pagamento disponíveis são as apresentadas pela Kiwify no momento da compra.</p>
+
+        <h3>6. Direitos do consumidor</h3>
+        <p>Nada nestes termos afasta os direitos garantidos pelo Código de Defesa do Consumidor, incluindo o direito de arrependimento descrito na seção “Trocas e Reembolso” desta página.</p>
+
+        <h3>7. Alterações</h3>
+        <p>Estes termos podem ser atualizados. A versão vigente é a publicada nesta página, com a data de atualização indicada no início, sem prejuízo dos direitos já adquiridos por quem comprou.</p>
+      </div>
+    </dialog>
+
+    <dialog class="legal" id="modal-reembolso" aria-labelledby="reembolso-t">
+      <div class="legal-head">
+        <div>
+          <span class="pixel">CDC · ART. 49</span>
+          <h2 id="reembolso-t">Trocas e Reembolso</h2>
+        </div>
+        <button type="button" class="legal-close" data-close aria-label="Fechar Trocas e Reembolso">✕</button>
+      </div>
+      <div class="legal-body">
+        <p class="updated">Última atualização: 25 de dezembro de 2026.</p>
+
+        <h3>1. Direito de arrependimento — 7 dias</h3>
+        <p>Por ser uma compra feita fora de estabelecimento comercial físico, você tem o <strong>direito de arrependimento em até 7 dias corridos</strong> contados da compra, conforme o <strong>art. 49 do Código de Defesa do Consumidor</strong>. Dentro desse prazo, você pode desistir da compra <strong>sem precisar justificar o motivo</strong> e receber de volta o valor pago.</p>
+
+        <h3>2. Como solicitar</h3>
+        <p>A solicitação deve ser feita <strong>pelos canais da Kiwify</strong> (suporte/área da compra) ou, se preferir, pelo Instagram <span class="handle">@raynipixelradio</span>, informando os dados que identifiquem a compra. Guarde o comprovante e o e-mail de confirmação para agilizar o atendimento.</p>
+
+        <h3>3. Como o reembolso é feito</h3>
+        <p>Aprovada a solicitação dentro do prazo, o valor pago é devolvido conforme o meio de pagamento utilizado e os prazos de processamento da Kiwify e das instituições financeiras envolvidas. Com o reembolso, o acesso ao produto digital é encerrado.</p>
+
+        <h3>4. Depois dos 7 dias</h3>
+        <p>Passado o prazo de arrependimento, situações de defeito, falha de acesso ou produto diferente do anunciado continuam sendo atendidas conforme o Código de Defesa do Consumidor. Se você não conseguir acessar o PDF, fale primeiro com o suporte da Kiwify ou pelo Instagram <span class="handle">@raynipixelradio</span> para resolvermos o acesso.</p>
+
+        <h3>5. Trocas</h3>
+        <p>Por se tratar de um produto digital único, não há troca por outro item. Nos casos previstos acima, a solução é a correção do acesso ou o reembolso do valor pago.</p>
+      </div>
+    </dialog>
+
+    <!-- STICKY CTA -->
+    <div class="sticky" id="stickyBar" aria-hidden="false">
+      <div class="sticky-in">
+        <p class="sticky-price"><b>R$19,90</b><span>pagamento único</span></p>
+        <a class="btn cta-buy" href="#checkout">Quero começar agora</a>
+      </div>
+    </div>
+
+    <script>
+      /* ============================================================
+         LINK DO CHECKOUT — troque aqui pelo link real da Kiwify.
+         Todos os botões de compra da página usam esta constante.
+         ============================================================ */
+      var CHECKOUT_URL_PT = "https://pay.kiwify.com.br/oTkSyS8"; /* R$19,90 */
+      var CHECKOUT_URL_EN = "https://pay.kiwify.com/7BpEJmt";    /* US$9.90 */
+
+      /* ============================================================
+         BILÍNGUE PT/EN — seletor no topo + detecção pelo navegador.
+         Português abre em PT; qualquer outro idioma abre em EN
+         (pensado pra quem chega de fora). Troca manual a qualquer
+         momento, sem recarregar. O texto original em PT é guardado
+         na primeira troca e restaurado ao voltar pra PT.
+         Na versão EN os botões apontam pra oferta em dólar
+         (US$9.90) e o checkout da Kiwify converte pra moeda
+         local do comprador. PT segue R$19,90.
+         ============================================================ */
+      (function () {
+        var currentLang = "pt";
+        function q(s) { return document.querySelector(s); }
+        function qa(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+        function tr(el, en) {
+          if (!el) return;
+          if (el.__ptHtml === undefined) el.__ptHtml = el.innerHTML;
+          el.innerHTML = (currentLang === "en" && en != null) ? en : el.__ptHtml;
+        }
+        function trAll(els, ens) {
+          for (var i = 0; i < els.length; i++) tr(els[i], ens[i]);
+        }
+        function trAttr(el, attr, en) {
+          if (!el) return;
+          if (!el.__ptAttrs) el.__ptAttrs = {};
+          if (el.__ptAttrs[attr] === undefined) el.__ptAttrs[attr] = el.getAttribute(attr);
+          el.setAttribute(attr, currentLang === "en" ? en : el.__ptAttrs[attr]);
+        }
+        var CHECK15 = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        var CHECK16 = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        var X15 = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+        var ARROW = ' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        var PLUS = '<span class="plus" aria-hidden="true">+</span>';
+        var metaDesc = q('meta[name="description"]');
+        var ptTitle = document.title;
+        var ptDesc = metaDesc ? metaDesc.getAttribute("content") : "";
+
+        var LEGAL_EN = [
+          /* Privacy summary */
+          '<p class="updated">Last updated: December 25, 2026. This is a summary in English; the full Portuguese version (switch to PT at the top) is the complete text.</p>' +
+          '<h3>1. What this page collects</h3><p><strong>This page does not collect personal data through forms</strong> and <strong>does not use its own tracking cookies</strong>, ad pixels or behavior analytics. Browsing here requires no sign-up, name, email or phone number. External resources (such as Google Fonts) may log technical browsing data, like IP address and browser type, under their own providers\u2019 policies.</p>' +
+          '<h3>2. Purchases happen on Kiwify</h3><p>Clicking a buy button takes you to the <strong>Kiwify checkout</strong>. Kiwify collects and processes the data needed for payment and delivery of the PDF, under Kiwify\u2019s own privacy policy. Please read the privacy information shown at checkout before completing your purchase.</p>' +
+          '<h3>3. How data is used</h3><p>Only to <strong>process your purchase</strong>, <strong>deliver the digital product</strong>, <strong>provide purchase-related support</strong> and meet applicable legal and tax obligations. <strong>Your data is not sold.</strong> Sharing is limited to what is needed to complete the purchase and delivery (such as Kiwify and the payment processors involved) or what the law requires.</p>' +
+          '<h3>4. Your rights</h3><p>Under Brazil\u2019s LGPD (Law 13,709/2018), you may request confirmation of processing, access, correction, anonymization, blocking or deletion of your data, portability, information about sharing, and revocation of consent where applicable. To exercise these rights for this page and product, message <span class="handle">@raynipixelradio</span> on Instagram; for data processed directly by Kiwify, you can also use Kiwify\u2019s privacy and support channels.</p>' +
+          '<h3>5. Security and changes</h3><p>Reasonable measures protect data against unauthorized access. This policy may be updated; the current version is the one published on this page, with its update date shown above.</p>',
+          /* Terms summary */
+          '<p class="updated">Last updated: December 25, 2026. This is a summary in English; the full Portuguese version (switch to PT at the top) is the complete text.</p>' +
+          '<h3>1. The product</h3><p>\u201CFaceless AI Channel\u201D (\u201CCanal com IA sem Aparecer\u201D) is an <strong>educational digital product in PDF format, written in Portuguese</strong>, about building a faceless channel on Instagram and YouTube using AI. Purchase is made through the Kiwify checkout as a one-time payment, and access is released after payment confirmation.</p>' +
+          '<h3>2. Personal, non-transferable use</h3><p>Your purchase grants a <strong>personal, non-transferable license</strong>. Redistributing, reselling, sublicensing or sharing the PDF, in whole or in part, copying it to create a competing product, or publishing the file or substantial excerpts is prohibited. The content is protected by copyright.</p>' +
+          '<h3>3. Educational content, no guaranteed results</h3><p>The guide is <strong>educational</strong>: method, prompts and practical guidance. <strong>There is no guarantee of results, virality, audience growth or income.</strong> Results depend on your execution, posting consistency, platform rules and algorithms (Instagram and YouTube) and other factors outside the product\u2019s control. You are responsible for complying with the terms of the platforms and AI tools you use, including copyright for audio, images and anything you publish.</p>' +
+          '<h3>4. Access, price and consumer rights</h3><p>You are responsible for entering correct details at the Kiwify checkout and keeping your account and devices secure. The price shown on this page and at checkout is the total, one-time price, with no subscription; available payment methods are those shown by Kiwify at purchase. Nothing in these terms limits consumer rights under Brazilian law, including the withdrawal right described under \u201CRefunds\u201D.</p>',
+          /* Refund summary */
+          '<p class="updated">Last updated: December 25, 2026. This is a summary in English; the full Portuguese version (switch to PT at the top) is the complete text.</p>' +
+          '<h3>1. 7-day withdrawal right</h3><p>Because this purchase is made outside a physical store, you may <strong>withdraw within 7 calendar days of purchase</strong>, under <strong>Article 49 of Brazil\u2019s Consumer Defense Code</strong>, <strong>without giving a reason</strong>, and receive back the amount paid.</p>' +
+          '<h3>2. How to request it</h3><p>Request it <strong>through Kiwify\u2019s channels</strong> (support / your purchase area) or via Instagram at <span class="handle">@raynipixelradio</span>, with the details that identify your purchase. Keep your receipt and confirmation email to speed things up.</p>' +
+          '<h3>3. How the refund is made</h3><p>If approved within the deadline, the amount is returned through the original payment method, following Kiwify\u2019s and the financial institutions\u2019 processing times. Access to the digital product ends with the refund.</p>' +
+          '<h3>4. After 7 days</h3><p>After the withdrawal period, defects, access failures or a product different from what was advertised are still handled under the Consumer Defense Code. If you cannot access the PDF, contact Kiwify support or <span class="handle">@raynipixelradio</span> first so we can fix your access. As a single digital product, there are no exchanges for another item; the remedy is restored access or a refund where applicable.</p>'
+        ];
+
+        function applyLang() {
+          var en = currentLang === "en";
+          document.documentElement.lang = en ? "en" : "pt-BR";
+          document.body.classList.toggle("lang-en", en);
+          qa(".cta-buy").forEach(function (b) { b.setAttribute("href", en ? CHECKOUT_URL_EN : CHECKOUT_URL_PT); });
+          document.getElementById("langPt").setAttribute("aria-pressed", en ? "false" : "true");
+          document.getElementById("langEn").setAttribute("aria-pressed", en ? "true" : "false");
+          document.title = en ? "Faceless AI Channel — PDF guide" : ptTitle;
+          if (metaDesc) metaDesc.setAttribute("content", en
+            ? "PDF guide (in Portuguese) to build a faceless channel on Instagram and YouTube with AI — no face on camera, no filming, no pro editing. US$9.90 one-time; checkout converts to your local currency automatically. Guide PDF in Portuguese."
+            : ptDesc);
+
+          tr(q("#langLabel"), "Language");
+          /* hero */
+          tr(q(".badge"), '<span class="dot"></span>PDF GUIDE · 12 PAGES');
+          tr(q("h1"), 'Build a channel <span class="hl">without showing your face</span>, using <span class="hl2">AI</span>.');
+          tr(q(".lede"), "You don\u2019t need to show your face, film videos or edit like a pro. In this straight-to-the-point guide, you learn the step-by-step to build a faceless channel of <strong>cozy loops on Instagram and YouTube</strong> — niche, brand identity, AI scenes, audio, captions and how to read the numbers to improve with every post.");
+          tr(q(".hero .btn"), "Start now — US$9.90" + ARROW);
+          trAll(qa(".cta-note"), [
+            "<b>US$9.90 one-time payment.</b><br />Checkout converts to your local currency automatically. Delivered via Kiwify after payment.",
+            "<b>US$9.90 one-time</b> · Checkout converts to your local currency automatically · Delivered via Kiwify · No promise of income or virality"
+          ]);
+          trAll(qa(".chips li"), [
+            CHECK15 + "No face on camera",
+            CHECK15 + "No filming videos",
+            CHECK15 + "Ready-to-copy prompts"
+          ]);
+          tr(q(".scene-cap span"), "The kind of scene you learn to create: a short loop, warm light, rain outside.");
+          trAttr(q("#scene"), "aria-label", "Pixel art scene: an orange cat wearing headphones in a cozy room at night, rain on the window and warm lamp light");
+
+          /* section kickers, headings, subs */
+          trAll(qa("main section .kicker"), [
+            "01 · THE PROBLEM",
+            "02 · WHAT YOU LEARN",
+            "03 · WHAT YOU GET",
+            "FROM MY CHANNEL TO YOU",
+            "04 · WHO IT\u2019S FOR",
+            "05 · HOW IT WORKS",
+            "06 · INVESTMENT",
+            "07 · QUESTIONS"
+          ]);
+          trAll(qa("main section h2"), [
+            'You want to create content, but you <span class="hl">get stuck</span> in the same place every time',
+            'The whole process, <span class="hl">no fluff</span>',
+            'A direct PDF, made to <span class="hl">use today</span>',
+            'This is <span class="hl">what I actually do</span>',
+            'Let me be <span class="hl">straight with you</span>',
+            'Buy it, get it, <span class="hl">start posting</span>',
+            'US$9.90 to <span class="hl">get off zero</span>',
+            'Frequently asked <span class="hl">questions</span>',
+            'Thirty posts from now, you\u2019ll have a channel. <span class="hl">Or the same idea still sitting in your head.</span>'
+          ]);
+          trAll(qa(".sub"), [
+            "Twelve short, practical chapters. You read, apply it the same day, and come out with your channel set up and your first posts planned.",
+            "No expensive course, no subscription, no fake \u201Cwas $99, now\u2026\u201D. It\u2019s a direct guide, priced like a direct guide.",
+            "Your first loop doesn\u2019t need to be perfect. It needs to exist. Grab the guide, set up the account and post your first scene today."
+          ]);
+
+          /* pain */
+          trAll(qa(".pain h3"), [
+            "\u201CI don\u2019t want to be on camera\u201D",
+            "\u201CI don\u2019t know what to post every day\u201D",
+            "\u201CI don\u2019t know how to edit\u201D",
+            "\u201CI posted and nobody saw it\u201D"
+          ]);
+          trAll(qa(".pain p"), [
+            "Filming your face, talking to a camera, becoming an \u201Cinfluencer\u201D — none of that fits you. And that\u2019s fine: a good channel doesn\u2019t need your face.",
+            "Random ideas don\u2019t make a channel. Without a repeatable format, you post three times, get tired and abandon the account.",
+            "Heavy software, 40-minute tutorials, complicated effects\u2026 You just want to post, not become a professional editor.",
+            "Without knowing how to read Views, watch time, Shares and Saves, you repeat the same mistake thinking it\u2019s bad luck."
+          ]);
+          tr(q(".turn"), "The shift is simple: instead of showing yourself, you become the <span>brand behind the scene</span> — a faceless channel with its own identity, made with AI, posting loops people save to unwind. That\u2019s the process this guide hands you, from zero to your first post.");
+
+          /* what you learn */
+          trAll(qa(".learn h3"), [
+            "A repeatable faceless niche",
+            "Brand identity",
+            "Scenes with AI",
+            "The 10-second loop",
+            "Audio without the headache",
+            "Captions that hold attention",
+            "Posting rhythm",
+            "Reading your metrics",
+            "Improving with every post",
+            "From Instagram to YouTube",
+            "Your first 30 posts checklist",
+            "Mistakes that kill new accounts"
+          ]);
+          trAll(qa(".learn p"), [
+            "How to pick a theme you can repeat every day without running out of ideas in week two.",
+            "A name, profile photo and bio that make the account look like a brand — not an improvised profile.",
+            "Ready-made prompts to generate cozy scenes, with warm light that reads from the very first frame.",
+            "How to turn an image into a short loop that hooks people and makes them watch again without noticing.",
+            "Beat + rain done right, without copyright trouble from using other people\u2019s music.",
+            "Simple captions that make people stay a little longer — no generic motivational-page text.",
+            "The cadence that keeps the account alive without bursts, spam or burning your reach.",
+            "What Views, Average watch time, Shares, Saves and Follows actually tell you about each post.",
+            "A simple log to adjust one thing at a time and never make the same mistake twice.",
+            "How to reuse your scenes in long mixes and think about monetization with your feet on the ground.",
+            "The roadmap for your first 30 posts, so you never freeze at \u201Cokay, what do I post now?\u201D.",
+            "The classic beginner stumbles — so you can skip that phase entirely."
+          ]);
+
+          /* what you get */
+          tr(q(".book .pixel"), "PRACTICAL GUIDE · PDF");
+          tr(q(".book h3"), 'Faceless AI <span>Channel</span>');
+          tr(q(".book .foot"), "Instagram + YouTube · from zero to your first post");
+          trAll(qa(".receive-list h3"), [
+            "Complete PDF guide (12 pages, in Portuguese)",
+            "Ready-to-copy-and-paste prompts",
+            "A bank of 30 scenes",
+            "First 30 posts checklist"
+          ]);
+          trAll(qa(".receive-list p"), [
+            "A quick read with no endless theory: every chapter ends in something you actually do.",
+            "Scene prompts already built — swap the setting and generate your version in minutes.",
+            "Thirty scene ideas ready to go, so you don\u2019t depend on inspiration: pick one, generate, post.",
+            "The sequence of your first posts already planned, to build consistency from day one."
+          ]);
+
+          /* personal experience */
+          tr(q(".mine .voice"), "I didn\u2019t build this guide from theory. It\u2019s the <strong>process I use on my own channel, Rainy Pixel Radio</strong>: I build cozy scenes with AI, post the loops <strong>without showing my face or recording my voice</strong>, and read each post\u2019s numbers to decide the next adjustment. The guide is that path, organized step by step for you to apply to your channel.");
+          trAll(qa(".mine-step h3"), [
+            "I build the scene with AI",
+            "I post without showing up",
+            "I read the numbers and adjust"
+          ]);
+          trAll(qa(".mine-step p"), [
+            "Warm light that reads in the first frame, rain outside, a place you want to stay in. The scene is what stops the scrolling thumb.",
+            "The brand is the channel, not my face. A short loop, beat + rain and a simple caption — the same format, repeated consistently.",
+            "Views, watch time, Shares, Saves and Follows tell me what worked. I adjust one thing at a time and don\u2019t repeat the same mistake."
+          ]);
+          tr(q(".mine .honest"), "And to be completely honest with you: <strong>this is not a promise of income.</strong> What you\u2019re buying is my experience and my process, organized into a guide — <strong>with no promise or guarantee of income, virality or results</strong> for anyone who buys it. Your results depend on your execution and consistency, just like mine depend on mine on my channel.");
+          tr(q(".mine .sign"), '— the person behind Rainy Pixel Radio · <span class="handle">@raynipixelradio</span>');
+
+          /* who it's for */
+          trAll(qa(".who h3"), [
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>It\u2019s for you if\u2026',
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>It\u2019s not for you if\u2026'
+          ]);
+          trAll(qa(".who.yes li"), [
+            CHECK15 + "You want a channel, but you don\u2019t want to show your face or record your voice.",
+            CHECK15 + "You have little time and want a format that repeats without daily creative effort.",
+            CHECK15 + "You\u2019re into this lo-fi, rain, pixel art, cozy-rooms universe.",
+            CHECK15 + "You prefer method and execution over miracle promises."
+          ]);
+          trAll(qa(".who.no li"), [
+            X15 + "You\u2019re looking for easy-money promises or guaranteed virality. That doesn\u2019t exist here.",
+            X15 + "You want results without posting consistently — a faceless channel is built, not won in a raffle.",
+            X15 + "You want to copy another channel\u2019s videos and music. The guide teaches original content, generated by you."
+          ]);
+
+          /* how it works */
+          trAll(qa(".step .pixel"), ["STEP 1", "STEP 2", "STEP 3"]);
+          trAll(qa(".step h3"), ["Get the guide", "Receive the PDF", "Apply it and post"]);
+          trAll(qa(".step p"), [
+            "Click the button and pay US$9.90 once at the Kiwify checkout — it converts to your local currency automatically. No subscription, no catch.",
+            "After payment, Kiwify unlocks access to the PDF with the prompts, the scene bank and the checklist.",
+            "Follow the step-by-step: set up the identity, generate your first scene, publish your first loop and read the numbers."
+          ]);
+
+          /* price */
+          tr(q(".price-card .pixel"), "FACELESS AI CHANNEL");
+          tr(q(".price"), "<small>US$</small>9.90");
+          tr(q(".price-sub"), "<strong>US$9.90 one-time</strong> — checkout converts to your local currency automatically. You pay once and the PDF (in Portuguese) is yours to check whenever you post.");
+          trAll(qa(".price-includes li"), [
+            CHECK16 + "Complete PDF guide — 12 pages, from zero to your first post (guide in Portuguese)",
+            CHECK16 + "Ready-made scene prompts to copy, paste and adapt",
+            CHECK16 + "A bank of 30 scenes + your first 30 posts checklist",
+            CHECK16 + "Delivered via Kiwify right after payment"
+          ]);
+          tr(q(".price-card .btn"), "Start now — US$9.90");
+          tr(q(".intl-note"), "<strong>Buying from outside Brazil?</strong> The Kiwify checkout adapts to your country: it shows in your language, converts the price to your local currency automatically, and accepts card / Apple Pay — no Brazilian CPF needed.");
+          tr(q(".price-fine"), "Full transparency: what you get is the <strong>personal experience and process</strong> of the person behind Rainy Pixel Radio — method, prompts and an execution plan. <strong>No promise or guarantee of income, virality or results</strong>: your results depend on your execution and consistency. And remember: the PDF guide is in Portuguese.");
+
+          /* FAQ */
+          trAll(qa(".faq summary"), [
+            "Do I need to show my face or record my voice?" + PLUS,
+            "Do I need to know video editing?" + PLUS,
+            "Does it work for Instagram and YouTube?" + PLUS,
+            "Does this guarantee I\u2019ll go viral or make money?" + PLUS,
+            "How do I get the guide after paying?" + PLUS,
+            "I\u2019ve never created a channel. Can I keep up?" + PLUS,
+            "Can I buy from outside Brazil? Can I pay in dollars?" + PLUS,
+            "What language is the guide in?" + PLUS
+          ]);
+          trAll(qa(".faq details p"), [
+            "No. The whole format is built for a faceless channel: the scene is generated with AI, the audio is beat + rain, and the identity is the channel\u2019s brand — your face and voice stay out of it.",
+            "Not like a pro. The guide shows how to turn an image into a 10-second loop with a simple, repeatable process — the point is posting consistently, not spending hours editing.",
+            "Both. The process starts with short loops (Reels/Shorts), and the guide shows how to reuse the same scenes on YouTube, including in long mixes.",
+            "No — and be suspicious of anyone who guarantees that. What the guide delivers is the method: niche, identity, prompts, posting rhythm and reading metrics to improve with every post. Growth comes from consistent execution, not promises.",
+            "Purchase happens through the Kiwify checkout and, once payment is confirmed, Kiwify unlocks access to the PDF. It\u2019s a US$9.90 one-time payment — converted to your local currency automatically at checkout — with no subscription.",
+            "You can — the guide was made for a regular person starting from zero. It begins with choosing your niche and creating the account, and ends with the checklist for your first 30 posts.",
+            "Yes. The Kiwify checkout adapts to the buyer\u2019s country: it appears in your local language and converts the US$9.90 price to your local currency automatically. Outside Brazil you pay by card or Apple Pay, with no Brazilian CPF needed — Pix and boleto are only for buyers in Brazil.",
+            "The PDF is in Portuguese. This page has an English version (the EN button at the top) so visitors from abroad understand the offer, but the guide itself — chapters, prompts and checklist — is in Portuguese."
+          ]);
+
+          /* final + footer */
+          tr(q(".final .btn"), "Start now — US$9.90" + ARROW);
+          tr(q(".footer-intro"), "Faceless AI Channel — PDF guide (in Portuguese).<br />Original, AI-generated content. No promise of virality or guaranteed income: method + prompts + execution.");
+          trAttr(q(".legal-nav"), "aria-label", "Legal information");
+          trAll(qa(".legal-link"), ["Privacy Policy", "Terms of Use", "Refunds"]);
+          tr(q(".cookie-note"), 'This page does not use its own tracking cookies or collect data through forms. External resources (such as fonts) may log technical browsing data, like IP and browser, through their respective providers. <button type="button" data-open="modal-privacidade">Read the Privacy Policy</button>');
+
+          /* legal dialogs (summaries in EN) */
+          trAll(qa("dialog.legal .legal-head .pixel"), ["LGPD · BRAZILIAN LAW 13,709/2018", "DIGITAL PRODUCT · PDF", "CONSUMER CODE · ART. 49"]);
+          trAll(qa("dialog.legal .legal-head h2"), ["Privacy Policy", "Terms of Use", "Refunds"]);
+          var closes = qa("dialog.legal .legal-close");
+          var closeLabels = ["Close Privacy Policy", "Close Terms of Use", "Close Refunds"];
+          for (var c = 0; c < closes.length; c++) trAttr(closes[c], "aria-label", closeLabels[c]);
+          trAll(qa("dialog.legal .legal-body"), LEGAL_EN);
+
+          /* sticky bar */
+          tr(q(".sticky-price b"), "US$9.90");
+          tr(q(".sticky-price span"), "one-time");
+          tr(q(".sticky .btn"), "Start now");
+        }
+
+        function setLang(lang) {
+          currentLang = lang === "en" ? "en" : "pt";
+          applyLang();
+        }
+        document.getElementById("langPt").addEventListener("click", function () { setLang("pt"); });
+        document.getElementById("langEn").addEventListener("click", function () { setLang("en"); });
+
+        /* Detecção automática: português abre em PT; inglês (e
+           qualquer outro idioma) abre em EN. */
+        var navLang = (navigator.language || "pt").toLowerCase();
+        setLang(navLang.indexOf("pt") === 0 ? "pt" : "en");
+      })();
+
+
+      (function () {
+        /* hrefs dos botões são definidos no applyLang (PT/EN) */
+
+        /* Barra fixa de compra: aparece depois do hero */
+        var bar = document.getElementById("stickyBar");
+        function onScroll() {
+          if (window.scrollY > 560) bar.classList.add("show");
+          else bar.classList.remove("show");
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* Modais legais: privacidade, termos e reembolso.
+           Delegação no documento porque o botão da nota de cookies
+           é recriado a cada troca de idioma. */
+        document.addEventListener("click", function (event) {
+          var opener = event.target.closest ? event.target.closest("[data-open]") : null;
+          if (!opener) return;
+          var dlg = document.getElementById(opener.getAttribute("data-open"));
+          if (dlg && typeof dlg.showModal === "function") dlg.showModal();
+        });
+        var dialogs = document.querySelectorAll("dialog.legal");
+        for (var d = 0; d < dialogs.length; d++) {
+          (function (dlg) {
+            var closers = dlg.querySelectorAll("[data-close]");
+            for (var c = 0; c < closers.length; c++) {
+              closers[c].addEventListener("click", function () { dlg.close(); });
+            }
+            /* Clique fora do conteúdo (no backdrop) fecha o modal */
+            dlg.addEventListener("click", function (event) {
+              if (event.target === dlg) dlg.close();
+            });
+          })(dialogs[d]);
+        }
+      })();
+
+      /* ============================================================
+         Cena pixel art animada: gato laranja de fones, chuva na
+         janela, luz quente de luminária. Desenhada em canvas,
+         sem imagem externa.
+         ============================================================ */
+      (function () {
+        var canvas = document.getElementById("scene");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var W = canvas.width, H = canvas.height;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function r(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
+
+        /* chuva */
+        var drops = [];
+        for (var i = 0; i < 90; i++) {
+          drops.push({ x: 8 + Math.random() * 104, y: Math.random() * 92, s: 0.7 + Math.random() * 1.1, l: 3 + Math.random() * 4 });
+        }
+        /* estrelas / janelinhas da cidade */
+        var cityLights = [];
+        for (var j = 0; j < 46; j++) {
+          cityLights.push({ x: 10 + Math.floor(Math.random() * 100), y: 52 + Math.floor(Math.random() * 36), on: Math.random() > 0.35 });
+        }
+
+        function draw(t) {
+          /* parede */
+          var g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, "#1b1445"); g.addColorStop(0.65, "#171038"); g.addColorStop(1, "#100b2c");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+          /* janela */
+          r(6, 6, 112, 92, "#0a1230");
+          var sky = ctx.createLinearGradient(0, 6, 0, 98);
+          sky.addColorStop(0, "#101c4e"); sky.addColorStop(1, "#1d2a63");
+          ctx.fillStyle = sky; ctx.fillRect(9, 9, 106, 86);
+          /* lua */
+          r(96, 15, 10, 10, "#f6ead2"); r(94, 17, 14, 6, "#f6ead2"); r(98, 13, 6, 14, "#f6ead2");
+          r(99, 18, 2, 2, "#e3d3ae"); r(103, 22, 2, 2, "#e3d3ae");
+          /* prédios */
+          r(9, 58, 22, 37, "#0c1438"); r(34, 48, 18, 47, "#0a1130");
+          r(55, 64, 26, 31, "#0c1438"); r(84, 52, 16, 43, "#0a1130"); r(102, 68, 13, 27, "#0c1438");
+          for (var k = 0; k < cityLights.length; k++) {
+            var cl = cityLights[k];
+            var tw = reduced ? cl.on : (Math.sin(t / 900 + k * 1.7) > -0.4);
+            if (cl.on && tw) r(cl.x, cl.y, 2, 3, k % 4 === 0 ? "#57e6c9" : "#ffc978");
+          }
+          /* chuva na janela */
+          ctx.fillStyle = "rgba(168,200,255,0.75)";
+          for (var d = 0; d < drops.length; d++) {
+            var dr = drops[d];
+            ctx.fillRect(dr.x, dr.y, 1, dr.l);
+            if (!reduced) {
+              dr.y += dr.s * 1.6; dr.x -= dr.s * 0.35;
+              if (dr.y > 95) { dr.y = 9; dr.x = 12 + Math.random() * 104; }
+            }
+          }
+          /* moldura da janela */
+          r(6, 6, 112, 4, "#2c2160"); r(6, 94, 112, 4, "#2c2160");
+          r(6, 6, 4, 92, "#2c2160"); r(114, 6, 4, 92, "#2c2160");
+          r(60, 6, 4, 92, "#2c2160"); r(6, 50, 112, 3, "#2c2160");
+          r(2, 98, 120, 4, "#241a52");
+
+          /* fio de luzinhas */
+          var bulbs = ["#ffb454", "#57e6c9", "#ff8a3d", "#8b6cff"];
+          for (var b = 0; b < 9; b++) {
+            var bx = 126 + b * 7.4;
+            var by = 12 + Math.sin(b / 8 * Math.PI) * 7;
+            r(bx, by, 1, 3, "#3a2f75");
+            var glow = reduced ? 1 : 0.75 + 0.25 * Math.sin(t / 420 + b * 1.3);
+            ctx.globalAlpha = glow;
+            r(bx - 1, by + 3, 3, 3, bulbs[b % 4]);
+            ctx.globalAlpha = 1;
+          }
+
+          /* luminária + halo quente */
+          var flick = reduced ? 0 : Math.sin(t / 300) * 0.03;
+          var halo = ctx.createRadialGradient(158, 62, 4, 158, 62, 62);
+          halo.addColorStop(0, "rgba(255,180,84," + (0.5 + flick) + ")");
+          halo.addColorStop(1, "rgba(255,180,84,0)");
+          ctx.fillStyle = halo; ctx.fillRect(92, 0, 100, 130);
+          r(156, 66, 4, 34, "#241a52");            /* haste */
+          r(146, 100, 24, 4, "#241a52");           /* base */
+          r(148, 52, 20, 4, "#ff9a3d");            /* cúpula */
+          r(146, 56, 24, 6, "#ffb454");
+          r(144, 62, 28, 4, "#ffcf87");
+          r(154, 66, 8, 3, "#ffe9bd");             /* luz saindo */
+
+          /* chão / tapete */
+          r(0, 118, W, 26, "#0d0930");
+          r(28, 124, 120, 14, "#241a5e");
+          r(34, 127, 108, 8, "#2c2168");
+
+          /* mesa com caneca */
+          r(118, 104, 66, 4, "#3a2a6e");
+          r(122, 108, 4, 14, "#2c2160"); r(176, 108, 4, 14, "#2c2160");
+          r(126, 94, 10, 10, "#57e6c9");           /* caneca */
+          r(136, 97, 3, 4, "#57e6c9");
+          r(128, 96, 6, 2, "#3d2b1a");             /* café */
+          if (!reduced) {                          /* vapor */
+            ctx.fillStyle = "rgba(230,235,255,0.55)";
+            for (var s = 0; s < 3; s++) {
+              var sy = 90 - ((t / 26 + s * 5) % 14);
+              var sx = 129 + s * 3 + Math.sin(t / 380 + s) * 1.4;
+              ctx.globalAlpha = Math.max(0, 0.6 - (90 - sy) / 22);
+              ctx.fillRect(sx, sy, 2, 3);
+            }
+            ctx.globalAlpha = 1;
+          }
+          /* plantinha no parapeito */
+          r(16, 90, 9, 8, "#c85a2e");
+          r(18, 84, 3, 7, "#2fbf9a"); r(22, 82, 3, 9, "#57e6c9"); r(15, 86, 3, 5, "#2fbf9a");
+
+          /* ---- gato laranja de fones ---- */
+          var bob = reduced ? 0 : Math.round(Math.sin(t / 640) * 1);
+          var gx = 62, gy = 78 + bob;
+          /* rabo */
+          var tailSwing = reduced ? 0 : Math.round(Math.sin(t / 480) * 2);
+          r(gx + 26, gy + 30, 12, 5, "#ff8a3d");
+          r(gx + 36, gy + 24 + tailSwing, 5, 8, "#ff8a3d");
+          r(gx + 36, gy + 24 + tailSwing, 5, 3, "#ffe3c2");
+          /* corpo */
+          r(gx + 4, gy + 24, 26, 18, "#ff8a3d");
+          r(gx + 2, gy + 30, 30, 12, "#ff8a3d");
+          r(gx + 11, gy + 28, 12, 14, "#ffe3c2");  /* barriga */
+          r(gx + 4, gy + 40, 9, 4, "#ff8a3d");     /* patas */
+          r(gx + 21, gy + 40, 9, 4, "#ff8a3d");
+          r(gx + 6, gy + 43, 5, 1, "#e56a1c"); r(gx + 23, gy + 43, 5, 1, "#e56a1c");
+          /* cabeça */
+          r(gx + 3, gy + 4, 28, 22, "#ff8a3d");
+          r(gx + 1, gy + 10, 32, 14, "#ff8a3d");
+          /* orelhas */
+          r(gx + 4, gy - 3, 6, 8, "#ff8a3d"); r(gx + 24, gy - 3, 6, 8, "#ff8a3d");
+          r(gx + 6, gy - 1, 3, 4, "#ffb4a2"); r(gx + 25, gy - 1, 3, 4, "#ffb4a2");
+          /* listras */
+          r(gx + 11, gy + 5, 3, 4, "#e56a1c"); r(gx + 20, gy + 5, 3, 4, "#e56a1c");
+          r(gx + 3, gy + 15, 4, 2, "#e56a1c"); r(gx + 27, gy + 15, 4, 2, "#e56a1c");
+          /* focinho */
+          r(gx + 12, gy + 18, 10, 7, "#ffe3c2");
+          r(gx + 15, gy + 18, 4, 2, "#e56a6a");    /* nariz */
+          r(gx + 16, gy + 21, 2, 2, "#2a1608");    /* boquinha */
+          /* olhos fechados, curtindo o som */
+          r(gx + 7, gy + 14, 5, 2, "#2a1608");
+          r(gx + 22, gy + 14, 5, 2, "#2a1608");
+          /* fones */
+          r(gx + 2, gy - 1, 30, 4, "#3d2b8f");     /* arco */
+          r(gx - 2, gy + 8, 7, 13, "#57e6c9");     /* concha esq */
+          r(gx + 29, gy + 8, 7, 13, "#57e6c9");    /* concha dir */
+          r(gx, gy + 11, 3, 7, "#2a9d84");
+          r(gx + 31, gy + 11, 3, 7, "#2a9d84");
+          /* notinhas musicais */
+          if (!reduced) {
+            ctx.fillStyle = "#8b6cff";
+            for (var n = 0; n < 3; n++) {
+              var prog = ((t / 2400) + n / 3) % 1;
+              var nx = gx + 40 + Math.sin(prog * 9 + n) * 3;
+              var ny = gy + 16 - prog * 34;
+              ctx.globalAlpha = Math.sin(prog * Math.PI);
+              ctx.fillRect(nx, ny, 2, 6);
+              ctx.fillRect(nx - 2, ny + 4, 4, 3);
+              ctx.fillRect(nx, ny, 4, 2);
+            }
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        if (reduced) {
+          draw(0);
+        } else {
+          var start = null;
+          function frame(ts) {
+            if (!start) start = ts;
+            draw(ts - start);
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        }
+      })();
+    </script>
+  </body>
+</html>
